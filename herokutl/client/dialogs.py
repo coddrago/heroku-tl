@@ -76,6 +76,9 @@ class _DialogsIter(RequestIter):
             messages[_dialog_message_key(m.peer_id, m.id)] = m
 
         for d in r.dialogs:
+            if isinstance(d, types.DialogCommunity):
+                continue
+
             # We check the offset date here because Telegram may ignore it
             message = messages.get(_dialog_message_key(d.peer, d.top_message))
             if self.offset_date:
@@ -124,6 +127,7 @@ class _DialogsIter(RequestIter):
                 (
                     messages.get(_dialog_message_key(d.peer, d.top_message))
                     for d in reversed(r.dialogs)
+                    if not isinstance(d, types.DialogCommunity)
                 ),
             ),
             None,

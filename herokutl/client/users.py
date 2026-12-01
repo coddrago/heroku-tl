@@ -700,7 +700,8 @@ class UserMethods:
         """
         try:
             if dialog.SUBCLASS_OF_ID == 0xA21C9795:  # crc32(b'InputDialogPeer')
-                dialog.peer = await self.get_input_entity(dialog.peer)
+                if isinstance(dialog, types.InputDialogPeer):
+                    dialog.peer = await self.get_input_entity(dialog.peer)
                 return dialog
             elif dialog.SUBCLASS_OF_ID == 0xC91C90B6:  # crc32(b'InputPeer')
                 return types.InputDialogPeer(dialog)
